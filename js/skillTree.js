@@ -395,7 +395,7 @@
       if (!this.stageEl || this.width <= 0 || this.height <= 0) return;
       const cx = this.width / 2;
       const cy = this.height / 2 - 12;
-      const radius = Math.min(this.width, this.height) * 0.42;
+      const radius = Math.min(this.width, this.height) * 0.36;
 
       const selected = this.skills.find((s) => s.id === this.selectedId);
       const connectedSet = new Set(selected ? selected.related : []);

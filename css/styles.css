@@ -1104,7 +1104,7 @@ html[data-mode="recruiter"] .skill-tabs {
 
 @media (min-width: 980px) {
   .skill-tree-layout {
-    grid-template-columns: 1.75fr 0.78fr;
+    grid-template-columns: 1.4fr 0.85fr;
   }
 }
 
@@ -1113,8 +1113,8 @@ html[data-mode="recruiter"] .skill-tabs {
   background: radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.14), rgba(8, 2, 16, 0.98) 70%, #030006 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  height: 640px;
-  min-height: 480px;
+  height: 490px;
+  min-height: 400px;
   overflow: hidden;
   cursor: grab;
   user-select: none;
@@ -1128,13 +1128,13 @@ html[data-mode="recruiter"] .skill-tabs {
 
 @media (max-width: 900px) {
   .skill-tree-stage {
-    height: 520px;
+    height: 430px;
   }
 }
 
 @media (max-width: 600px) {
   .skill-tree-stage {
-    height: 450px;
+    height: 380px;
   }
 }
 
