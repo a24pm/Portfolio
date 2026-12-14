@@ -1,8 +1,9 @@
 /* ==========================================================================
-   CYBER//OPS — 3D Interactive Skill Globe & Unified Skills Renderer
-   - Fibonacci 3D spherical layout with wireframe meridian/latitude rings
-   - Hover-to-select (mouseenter) + focus/click support
-   - Pauses rotation when hovering a skill node so targeting is effortless
+   CYBER//OPS — Solid 3D Interactive Skill Globe & Unified Skills Renderer
+   - Solid opaque 3D shaded sphere (non-passthrough: back hemisphere occluded)
+   - Drag-to-rotate (mouse & touch) with inertial coasting + gentle auto-spin
+   - Hover-to-select (mouseenter) on any visible front-hemisphere skill node
+   - Clicking/hovering Connected Technologies smoothly rotates node to front
    - Uses identical skill data for Globe and Recruiter Mode matrix
    ========================================================================== */
 
@@ -31,15 +32,22 @@
 
       this.nodeItems = [];
       this.rotY = 0.35;
-      this.rotX = 0.22;
-      this.velY = 0.0032;
-      this.velX = 0;
+      this.rotX = 0.18;
+      this.autoSpinY = 0.0024;
+      this.inertiaY = 0;
+      this.inertiaX = 0;
+      this.targetRotY = null;
+      this.targetRotX = null;
+
       this.isHoveringNode = false;
       this.isDragging = false;
+      this.dragMoved = false;
+      this.lastPointerX = 0;
+      this.lastPointerY = 0;
       this.pulsePhase = 0;
       this.rafId = null;
-      this.width = 640;
-      this.height = 520;
+      this.width = 720;
+      this.height = 640;
     }
 
     init() {
@@ -49,6 +57,7 @@
       this.selectNode(this.selectedId, false);
       this.setupCanvas();
       this.bindStageEvents();
+      this.focusNodeToFront(this.selectedId, true);
       this.startLoop();
 
       window.addEventListener(
@@ -82,23 +91,44 @@
     bindStageEvents() {
       if (!this.stageEl) return;
 
-      this.stageEl.addEventListener(
-        "mousemove",
-        (e) => {
-          if (this.isHoveringNode || prefersReducedMotion()) return;
-          const rect = this.stageEl.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          this.velY = nx * 0.014;
-          this.velX = -ny * 0.009;
-        },
-        { passive: true }
-      );
+      this.stageEl.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        this.isDragging = true;
+        this.dragMoved = false;
+        this.targetRotY = null;
+        this.targetRotX = null;
+        this.inertiaY = 0;
+        this.inertiaX = 0;
+        this.lastPointerX = e.clientX;
+        this.lastPointerY = e.clientY;
+        this.stageEl.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!this.isDragging) return;
+        const dx = e.clientX - this.lastPointerX;
+        const dy = e.clientY - this.lastPointerY;
+        if (Math.hypot(dx, dy) > 2) this.dragMoved = true;
+
+        this.rotY += dx * 0.0065;
+        this.rotX = Math.max(-1.05, Math.min(1.05, this.rotX + dy * 0.0065));
+        this.inertiaY = dx * 0.0032;
+        this.inertiaX = dy * 0.0024;
+        this.lastPointerX = e.clientX;
+        this.lastPointerY = e.clientY;
+      });
+
+      const endDrag = () => {
+        if (!this.isDragging) return;
+        this.isDragging = false;
+        this.stageEl.classList.remove("is-dragging");
+      };
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
 
       this.stageEl.addEventListener("mouseleave", () => {
         this.isHoveringNode = false;
-        this.velY = 0.0032;
-        this.velX = 0;
       });
     }
 
@@ -128,6 +158,7 @@
           const firstInCat = this.getVisibleSkills()[0];
           if (firstInCat) {
             this.selectNode(firstInCat.id, false);
+            this.focusNodeToFront(firstInCat.id);
           }
           this.updateFrame(0);
         });
@@ -163,8 +194,9 @@
           <span class="skill-node__name">${skill.name}</span>
         `;
 
-        // Hover-to-select immediately selects the node under the cursor
+        // Hover-to-select immediately selects visible front-hemisphere nodes
         btn.addEventListener("mouseenter", () => {
+          if (this.isDragging) return;
           this.isHoveringNode = true;
           if (this.selectedId !== skill.id) {
             if (window.CYBEROPS_SOUND) window.CYBEROPS_SOUND.play("click");
@@ -180,7 +212,11 @@
           this.selectNode(skill.id, true);
         });
 
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          if (this.dragMoved) {
+            e.preventDefault();
+            return;
+          }
           if (window.CYBEROPS_SOUND) window.CYBEROPS_SOUND.play("click");
           this.selectNode(skill.id, true);
         });
@@ -209,7 +245,26 @@
 
       this.updateInspector(skill);
       this.applyNodeStates();
-      this.updateFrame(0);
+      this.updateFrame(this.pulsePhase);
+    }
+
+    /* Smoothly rotates the globe so the given skill moves onto the front face */
+    focusNodeToFront(skillId, immediate = false) {
+      const item = this.nodeItems.find((n) => n.skill.id === skillId);
+      if (!item) return;
+
+      // Desired rotY brings (x0, z0) to front (+Z) -> x1 = 0, z1 > 0
+      const targetY = Math.atan2(item.x0, item.z0);
+      const targetX = Math.max(-0.85, Math.min(0.85, Math.asin(Math.max(-1, Math.min(1, item.y0)))));
+
+      if (immediate || prefersReducedMotion()) {
+        this.rotY = targetY;
+        this.rotX = targetX;
+        this.updateFrame(0);
+      } else {
+        this.targetRotY = targetY;
+        this.targetRotX = targetX;
+      }
     }
 
     updateInspector(skill) {
@@ -226,12 +281,10 @@
         chip.type = "button";
         chip.className = "related-chip-btn";
         chip.textContent = rel.name;
-        chip.addEventListener("mouseenter", () => {
-          this.selectNode(rel.id, true);
-        });
         chip.addEventListener("click", () => {
           if (window.CYBEROPS_SOUND) window.CYBEROPS_SOUND.play("click");
           this.selectNode(rel.id, true);
+          this.focusNodeToFront(rel.id);
         });
         this.inspectorRelated.appendChild(chip);
       });
@@ -265,10 +318,27 @@
           this.rafId = null;
           return;
         }
-        if (!this.isHoveringNode) {
-          this.rotY += this.velY;
-          this.rotX = Math.max(-0.55, Math.min(0.55, this.rotX + this.velX));
+
+        if (!this.isDragging) {
+          if (this.targetRotY !== null && this.targetRotX !== null) {
+            // Smooth shortest-angle ease toward target node
+            const diffY = Math.atan2(Math.sin(this.targetRotY - this.rotY), Math.cos(this.targetRotY - this.rotY));
+            const diffX = this.targetRotX - this.rotX;
+            this.rotY += diffY * 0.12;
+            this.rotX += diffX * 0.12;
+            if (Math.abs(diffY) < 0.01 && Math.abs(diffX) < 0.01) {
+              this.targetRotY = null;
+              this.targetRotX = null;
+            }
+          } else if (!this.isHoveringNode) {
+            // Apply drag inertia decay + gentle idle spin
+            this.rotY += this.autoSpinY + this.inertiaY;
+            this.rotX = Math.max(-1.05, Math.min(1.05, this.rotX + this.inertiaX));
+            this.inertiaY *= 0.93;
+            this.inertiaX *= 0.93;
+          }
         }
+
         this.pulsePhase = (this.pulsePhase + 0.04) % (Math.PI * 2);
         this.updateFrame(this.pulsePhase);
         this.rafId = requestAnimationFrame(tick);
@@ -283,7 +353,6 @@
       }
     }
 
-    /* Called on resize / mode restore from app.js */
     drawEdges() {
       this.setupCanvas();
       this.updateFrame(this.pulsePhase);
@@ -303,22 +372,22 @@
       const y2 = y0 * cosX - z1 * sinX;
       const z2 = z1 * cosX + y0 * sinX;
 
-      const perspective = 2.6 / (2.6 - z2 * 0.65);
+      // Orthographic-like mild perspective so pins sit cleanly on the solid sphere silhouette
+      const perspective = 1 / (1 - z2 * 0.12);
       return {
         sx: cx + x1 * radius * perspective,
         sy: cy + y2 * radius * perspective,
         sz: z2,
-        scale: 0.72 + ((z2 + 1) / 2) * 0.36
+        scale: 0.84 + Math.max(0, z2) * 0.24
       };
     }
 
     updateFrame(pulse) {
       if (!this.stageEl || this.width <= 0 || this.height <= 0) return;
       const cx = this.width / 2;
-      const cy = this.height / 2 - 8;
-      const radius = Math.min(this.width, this.height) * 0.36;
+      const cy = this.height / 2 - 12;
+      const radius = Math.min(this.width, this.height) * 0.42;
 
-      // Project all nodes
       const selected = this.skills.find((s) => s.id === this.selectedId);
       const connectedSet = new Set(selected ? selected.related : []);
       const posById = new Map();
@@ -330,12 +399,23 @@
         item.sz = p.sz;
         posById.set(item.skill.id, p);
 
-        const isFocus = item.skill.id === this.selectedId || connectedSet.has(item.skill.id);
-        const depthAlpha = 0.42 + ((p.sz + 1) / 2) * 0.58;
-        const finalAlpha = item.skill.id === this.selectedId ? 1 : isFocus ? Math.max(0.88, depthAlpha) : depthAlpha * 0.72;
-        const scale = item.skill.id === this.selectedId ? Math.max(1.06, p.scale * 1.08) : p.scale;
-        const zOrder = item.skill.id === this.selectedId ? 120 : Math.round((p.sz + 1) * 40);
+        // Solid globe occlusion: hide back-hemisphere nodes completely so there is NO passthrough
+        if (p.sz < -0.05) {
+          item.el.style.opacity = "0";
+          item.el.style.pointerEvents = "none";
+          item.el.style.transform = `translate3d(${p.sx.toFixed(1)}px, ${p.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.72)`;
+          item.el.style.zIndex = "0";
+          return;
+        }
 
+        // Smooth fade near the horizon limb (-0.05 .. +0.18)
+        const horizonFade = p.sz < 0.18 ? (p.sz + 0.05) / 0.23 : 1;
+        const isFocus = item.skill.id === this.selectedId || connectedSet.has(item.skill.id);
+        const finalAlpha = Math.max(0.15, horizonFade * (isFocus ? 1 : 0.94));
+        const scale = item.skill.id === this.selectedId ? Math.max(1.06, p.scale * 1.06) : p.scale;
+        const zOrder = item.skill.id === this.selectedId ? 140 : Math.round((p.sz + 1) * 50);
+
+        item.el.style.pointerEvents = horizonFade > 0.25 ? "auto" : "none";
         item.el.style.transform = `translate3d(${p.sx.toFixed(1)}px, ${p.sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
         item.el.style.opacity = finalAlpha.toFixed(2);
         item.el.style.zIndex = String(zOrder);
@@ -350,57 +430,70 @@
 
       ctx.clearRect(0, 0, this.width, this.height);
 
-      // Ambient purple sphere core
-      const coreGrad = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.15);
-      coreGrad.addColorStop(0, "rgba(192, 72, 255, 0.16)");
-      coreGrad.addColorStop(0.65, "rgba(88, 28, 135, 0.08)");
-      coreGrad.addColorStop(1, "rgba(4, 1, 8, 0)");
-      ctx.fillStyle = coreGrad;
+      // Outer atmospheric purple halo behind the solid globe
+      const haloGrad = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.18);
+      haloGrad.addColorStop(0, "rgba(217, 107, 255, 0.22)");
+      haloGrad.addColorStop(1, "rgba(4, 1, 8, 0)");
+      ctx.fillStyle = haloGrad;
       ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.15, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
       ctx.fill();
 
-      // Outer sphere boundary & subtle orbital ring
-      ctx.strokeStyle = "rgba(217, 107, 255, 0.28)";
-      ctx.lineWidth = 1.2;
+      // SOLID OPAQUE 3D SPHERE BODY (prevents passthrough)
+      const sphereGrad = ctx.createRadialGradient(
+        cx - radius * 0.34,
+        cy - radius * 0.34,
+        radius * 0.08,
+        cx,
+        cy,
+        radius
+      );
+      sphereGrad.addColorStop(0, "#2f1155");
+      sphereGrad.addColorStop(0.42, "#150629");
+      sphereGrad.addColorStop(0.78, "#090213");
+      sphereGrad.addColorStop(1, "#020005");
+
+      ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.fillStyle = sphereGrad;
+      ctx.fill();
 
-      ctx.strokeStyle = "rgba(168, 85, 247, 0.14)";
-      ctx.setLineDash([4, 6]);
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.14, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      // Clip grid lines & surface arcs strictly inside the solid front hemisphere
+      ctx.clip();
 
-      // Wireframe latitude & longitude arcs
-      ctx.strokeStyle = "rgba(192, 132, 252, 0.11)";
+      // Draw ONLY front-hemisphere latitude & longitude lines (z >= 0)
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.17)";
       ctx.lineWidth = 1;
-      [-0.55, 0, 0.55].forEach((lat) => {
-        const ringR = Math.sqrt(1 - lat * lat) * radius;
-        const pCenter = this._projectPoint(0, lat, 0, cx, cy, radius);
-        ctx.beginPath();
-        ctx.ellipse(pCenter.sx, pCenter.sy, ringR, Math.max(6, ringR * Math.abs(Math.sin(this.rotX)) + 8), 0, 0, Math.PI * 2);
-        ctx.stroke();
+
+      const latSteps = [-0.6, -0.3, 0, 0.3, 0.6];
+      latSteps.forEach((lat) => {
+        const ringR = Math.sqrt(1 - lat * lat);
+        this._strokeFrontCurve(ctx, 44, (t) => {
+          const theta = t * Math.PI * 2;
+          return this._projectPoint(Math.cos(theta) * ringR, lat, Math.sin(theta) * ringR, cx, cy, radius);
+        });
       });
 
-      for (let m = 0; m < 4; m++) {
-        const angle = (m * Math.PI) / 4 + this.rotY;
-        const rx = Math.abs(Math.cos(angle)) * radius;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, Math.max(4, rx), radius, 0, 0, Math.PI * 2);
-        ctx.stroke();
+      for (let m = 0; m < 6; m++) {
+        const lon = (m * Math.PI) / 6;
+        this._strokeFrontCurve(ctx, 44, (t) => {
+          const phi = t * Math.PI * 2;
+          const x = Math.cos(phi) * Math.cos(lon);
+          const y = Math.sin(phi);
+          const z = Math.cos(phi) * Math.sin(lon);
+          return this._projectPoint(x, y, z, cx, cy, radius);
+        });
       }
 
-      // Passive constellation edges
+      // Passive front-hemisphere constellation links
       const drawn = new Set();
       this.nodeItems.forEach(({ skill }) => {
         const from = posById.get(skill.id);
-        if (!from) return;
+        if (!from || from.sz < 0) return;
         skill.related.forEach((relId) => {
           const to = posById.get(relId);
-          if (!to) return;
+          if (!to || to.sz < 0) return;
           const key = [skill.id, relId].sort().join("--");
           if (drawn.has(key)) return;
           drawn.add(key);
@@ -408,8 +501,8 @@
           const isActiveEdge = selected && (skill.id === selected.id || relId === selected.id);
           if (isActiveEdge) return;
 
-          ctx.strokeStyle = "rgba(168, 85, 247, 0.15)";
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = "rgba(192, 132, 252, 0.22)";
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(from.sx, from.sy);
           ctx.lineTo(to.sx, to.sy);
@@ -417,36 +510,63 @@
         });
       });
 
-      // Highlighted glowing edges for hovered/selected node
+      // Highlighted glowing edges on the front hemisphere for hovered/selected node
       if (selected) {
         const from = posById.get(selected.id);
-        if (from) {
+        if (from && from.sz >= -0.05) {
           selected.related.forEach((relId) => {
             const to = posById.get(relId);
-            if (!to) return;
+            if (!to || to.sz < -0.05) return;
 
             ctx.save();
-            ctx.strokeStyle = "rgba(240, 171, 252, 0.85)";
-            ctx.lineWidth = 2.1;
-            ctx.shadowColor = "rgba(217, 107, 255, 0.8)";
+            ctx.strokeStyle = "rgba(240, 171, 252, 0.9)";
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = "rgba(217, 107, 255, 0.85)";
             ctx.shadowBlur = 10;
             ctx.beginPath();
             ctx.moveTo(from.sx, from.sy);
             ctx.lineTo(to.sx, to.sy);
             ctx.stroke();
 
-            // Traveling energy pulse along connection
             const t = (Math.sin(pulse) + 1) / 2;
             const px = from.sx + (to.sx - from.sx) * t;
             const py = from.sy + (to.sy - from.sy) * t;
-            ctx.fillStyle = "#f5d0fe";
+            ctx.fillStyle = "#fae8ff";
             ctx.beginPath();
-            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
           });
         }
       }
+
+      ctx.restore();
+
+      // Crisp specular rim on outer globe edge
+      ctx.strokeStyle = "rgba(217, 107, 255, 0.48)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    _strokeFrontCurve(ctx, segments, pointAt) {
+      let drawing = false;
+      ctx.beginPath();
+      for (let i = 0; i <= segments; i++) {
+        const p = pointAt(i / segments);
+        if (p.sz >= 0) {
+          if (!drawing) {
+            ctx.moveTo(p.sx, p.sy);
+            drawing = true;
+          } else {
+            ctx.lineTo(p.sx, p.sy);
+          }
+        } else {
+          drawing = false;
+        }
+      }
+      ctx.stroke();
     }
 
     renderRecruiterMatrix() {
