@@ -4,19 +4,19 @@
    ========================================================================== */
 
 :root {
-  --bg-base: #000000;
-  --bg-surface: #050a05;
-  --bg-elevated: #0a140a;
-  --bg-glass: rgba(2, 5, 2, 0.9);
-  --border-subtle: rgba(57, 255, 20, 0.2);
-  --border-strong: rgba(57, 255, 20, 0.52);
+  --bg-base: #040108;
+  --bg-surface: #0b0414;
+  --bg-elevated: #140822;
+  --bg-glass: rgba(8, 3, 15, 0.9);
+  --border-subtle: rgba(192, 132, 252, 0.22);
+  --border-strong: rgba(217, 107, 255, 0.56);
 
-  --text-primary: #ecffea;
-  --text-secondary: #9ac998;
-  --text-muted: #5a8559;
+  --text-primary: #f7ecff;
+  --text-secondary: #cbb2e6;
+  --text-muted: #8a6ca8;
 
-  --accent-green: #39ff14;
-  --accent-cyan: #22d645;
+  --accent-green: #d96bff;
+  --accent-cyan: #a855f7;
   --accent-amber: #ffb84d;
   --accent-red: #ff5c77;
 
@@ -27,7 +27,7 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-glow: 0 0 28px rgba(57, 255, 20, 0.14);
+  --shadow-glow: 0 0 32px rgba(192, 72, 255, 0.2);
   --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.72);
   --hud-height: 68px;
 }
@@ -158,8 +158,8 @@ textarea {
   position: absolute;
   inset: -40px;
   background-image:
-    linear-gradient(to right, rgba(57, 255, 20, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 214, 69, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(192, 132, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   animation: gridDrift 28s linear infinite;
 }
@@ -168,9 +168,8 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 52% 40% at 10% 4%, rgba(57, 255, 20, 0.24), transparent 62%),
-    radial-gradient(ellipse 48% 38% at 92% 96%, rgba(45, 225, 20, 0.22), transparent 60%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.96) 78%);
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(217, 107, 255, 0.2), transparent 68%),
+    linear-gradient(180deg, rgba(139, 36, 224, 0.14) 0%, rgba(44, 5, 89, 0.18) 38%, rgba(4, 1, 8, 0.94) 76%, #000000 100%);
 }
 
 @keyframes gridDrift {
@@ -214,8 +213,8 @@ textarea {
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(57, 255, 20, 0.035) 0px,
-    rgba(57, 255, 20, 0.035) 1px,
+    rgba(192, 132, 252, 0.04) 0px,
+    rgba(192, 132, 252, 0.04) 1px,
     transparent 2px,
     transparent 4px
   );
@@ -278,7 +277,7 @@ html[data-mode="recruiter"] .boot-screen {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.97);
+  background: rgba(3, 1, 6, 0.97);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -294,11 +293,11 @@ html[data-mode="recruiter"] .boot-screen {
 
 .boot-screen__panel {
   width: min(640px, 100%);
-  background: #040904;
+  background: #0a0412;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 24px;
-  box-shadow: 0 0 42px rgba(57, 255, 20, 0.18);
+  box-shadow: 0 0 42px rgba(217, 107, 255, 0.22);
 }
 
 .boot-screen__header {
@@ -328,7 +327,7 @@ html[data-mode="recruiter"] .boot-screen {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.55;
-  color: #b7f5dc;
+  color: #ead3ff;
   white-space: pre-wrap;
 }
 
@@ -399,7 +398,7 @@ html[data-mode="recruiter"] .boot-screen {
 
 .btn--primary {
   background: var(--accent-green);
-  color: #031318;
+  color: #130421;
   font-weight: 700;
 }
 
@@ -408,12 +407,12 @@ html[data-mode="recruiter"] .btn--primary {
 }
 
 .btn--primary:hover {
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 18px rgba(217, 107, 255, 0.45);
 }
 
 .btn--secondary {
-  background: rgba(57, 255, 20, 0.1);
-  border-color: rgba(57, 255, 20, 0.42);
+  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(217, 107, 255, 0.45);
   color: var(--accent-green);
 }
 
@@ -532,7 +531,7 @@ html[data-mode="recruiter"] .btn--secondary {
 .hud-nav__link:hover,
 .hud-nav__link.is-active {
   color: var(--accent-green);
-  background: rgba(57, 255, 20, 0.1);
+  background: rgba(217, 107, 255, 0.12);
 }
 
 .hud-controls {
@@ -625,7 +624,7 @@ html[data-mode="recruiter"] .mode-switcher {
 }
 
 .hud-pill-btn--xp {
-  border-color: rgba(57, 255, 20, 0.38);
+  border-color: rgba(217, 107, 255, 0.4);
 }
 
 .xp-badge-dot {
@@ -831,8 +830,8 @@ html[data-mode="recruiter"] .hero-grid {
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(57, 255, 20, 0.35);
-  background: rgba(57, 255, 20, 0.08);
+  border: 1px solid rgba(217, 107, 255, 0.38);
+  background: rgba(168, 85, 247, 0.1);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--accent-green);
@@ -842,7 +841,7 @@ html[data-mode="recruiter"] .hero-grid {
 
 .clearance-badge.is-scanning {
   border-color: var(--accent-green);
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 18px rgba(217, 107, 255, 0.45);
   color: var(--accent-green);
 }
 
@@ -938,17 +937,8 @@ html[data-mode="recruiter"] .hero-name {
   word-break: break-word;
 }
 
-/* Radar Panel — Preserves original radar colors untouched */
+/* Radar Panel — Black & Purple Theme */
 .radar-panel {
-  --bg-surface: #0b141e;
-  --border-subtle: rgba(0, 229, 255, 0.16);
-  --text-primary: #e6f2f8;
-  --text-secondary: #98b0c4;
-  --text-muted: #688196;
-  --accent-green: #00ff9d;
-  --accent-cyan: #00e5ff;
-  --shadow-glow: 0 0 28px rgba(0, 255, 157, 0.12);
-
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -1000,7 +990,7 @@ html[data-mode="recruiter"] .hero-name {
   height: 18px;
   border-radius: 50%;
   border: 2px solid var(--accent-green);
-  background: rgba(0, 255, 157, 0.28);
+  background: rgba(168, 85, 247, 0.32);
   cursor: pointer;
   padding: 0;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
@@ -1016,7 +1006,7 @@ html[data-mode="recruiter"] .hero-name {
   font-size: 0.62rem;
   font-weight: 600;
   color: var(--text-primary);
-  background: rgba(5, 10, 15, 0.85);
+  background: rgba(7, 2, 14, 0.9);
   padding: 1px 5px;
   border-radius: 3px;
   white-space: nowrap;
@@ -1026,8 +1016,8 @@ html[data-mode="recruiter"] .hero-name {
 .radar-blip:hover,
 .radar-blip:focus-visible {
   transform: translate(-50%, -50%) scale(1.28);
-  border-color: var(--accent-cyan);
-  background: rgba(0, 229, 255, 0.45);
+  border-color: #f0abfc;
+  background: rgba(217, 107, 255, 0.5);
   z-index: 3;
 }
 
@@ -1037,13 +1027,13 @@ html[data-mode="recruiter"] .hero-name {
   bottom: 8px;
   transform: translateX(-50%);
   width: min(290px, 92%);
-  background: rgba(6, 13, 20, 0.96);
-  border: 1px solid var(--accent-cyan);
+  background: rgba(9, 3, 18, 0.96);
+  border: 1px solid var(--accent-green);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   pointer-events: none;
   z-index: 10;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
 }
 
 .radar-tooltip__sector {
@@ -1095,7 +1085,7 @@ html[data-mode="recruiter"] .hero-name {
 }
 
 .skill-tab-btn.is-active {
-  background: rgba(57, 255, 20, 0.14);
+  background: rgba(217, 107, 255, 0.16);
   border-color: var(--accent-green);
   color: var(--accent-green);
 }
@@ -1138,7 +1128,7 @@ html[data-mode="recruiter"] .skill-tabs {
 }
 
 .skill-edge {
-  stroke: rgba(57, 255, 20, 0.16);
+  stroke: rgba(192, 132, 252, 0.2);
   stroke-width: 1.5;
   fill: none;
   transition: stroke 0.2s ease, opacity 0.2s ease;
@@ -1200,13 +1190,13 @@ html[data-mode="recruiter"] .skill-tabs {
 
 .skill-node.is-selected {
   border-color: var(--accent-green);
-  background: rgba(57, 255, 20, 0.14);
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.24);
+  background: rgba(217, 107, 255, 0.16);
+  box-shadow: 0 0 18px rgba(217, 107, 255, 0.28);
 }
 
 .skill-node.is-connected {
   border-color: var(--accent-cyan);
-  background: rgba(34, 214, 69, 0.11);
+  background: rgba(168, 85, 247, 0.14);
 }
 
 .skill-node.is-dimmed {
@@ -1238,7 +1228,7 @@ html[data-mode="recruiter"] .skill-tabs {
   display: inline-block;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(57, 255, 20, 0.12);
+  background: rgba(217, 107, 255, 0.14);
   color: var(--accent-green);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1401,7 +1391,7 @@ html[data-mode="recruiter"] .recruiter-skills-grid {
    ========================================================================== */
 
 html[data-mode="mission"] .section[data-section="missions"] {
-  background: radial-gradient(circle at top right, rgba(57, 255, 20, 0.08), transparent 45%);
+  background: radial-gradient(circle at top right, rgba(217, 107, 255, 0.1), transparent 45%);
 }
 
 .missions-grid {
@@ -1456,7 +1446,7 @@ html[data-mode="mission"] .section[data-section="missions"] {
   font-size: 0.7rem;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(57, 255, 20, 0.1);
+  background: rgba(168, 85, 247, 0.14);
   color: var(--accent-cyan);
 }
 
@@ -1470,7 +1460,7 @@ html[data-mode="mission"] .section[data-section="missions"] {
 }
 
 .mission-status-pill.is-explored {
-  background: rgba(57, 255, 20, 0.18);
+  background: rgba(217, 107, 255, 0.2);
   color: var(--accent-green);
 }
 
@@ -1649,7 +1639,7 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .cert-status--completed {
-  background: rgba(57, 255, 20, 0.16);
+  background: rgba(217, 107, 255, 0.18);
   color: var(--accent-green);
 }
 
@@ -1659,7 +1649,7 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .cert-status--active {
-  background: rgba(34, 214, 69, 0.16);
+  background: rgba(168, 85, 247, 0.18);
   color: var(--accent-cyan);
 }
 
@@ -1692,7 +1682,7 @@ html[data-mode="recruiter"] .mission-card__body {
   flex-wrap: wrap;
   padding: 18px;
   border-radius: var(--radius-sm);
-  background: rgba(57, 255, 20, 0.08);
+  background: rgba(168, 85, 247, 0.1);
   border: 1px solid var(--border-strong);
   margin-bottom: 18px;
 }
@@ -1855,8 +1845,8 @@ html[data-mode="recruiter"] .mission-card__body {
   max-height: 86vh;
   display: flex;
   flex-direction: column;
-  background: #040904;
-  color: #dcffda;
+  background: #07020d;
+  color: #f3e4ff;
   border: 1px solid var(--accent-green);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
@@ -1869,8 +1859,8 @@ html[data-mode="recruiter"] .mission-card__body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  background: #081208;
-  border-bottom: 1px solid rgba(57, 255, 20, 0.25);
+  background: #11061e;
+  border-bottom: 1px solid rgba(217, 107, 255, 0.28);
 }
 
 .terminal-window__dots {
@@ -1924,7 +1914,7 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .term-line--cmd {
-  color: #39ff14;
+  color: #e879f9;
 }
 
 .term-line--err {
@@ -1936,7 +1926,7 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .term-nav-link {
-  color: #39ff14;
+  color: #d96bff;
   text-decoration: underline;
   cursor: pointer;
   background: none;
@@ -1951,16 +1941,16 @@ html[data-mode="recruiter"] .mission-card__body {
   flex-wrap: wrap;
   gap: 6px;
   padding: 8px 14px;
-  background: #060e06;
-  border-top: 1px solid rgba(57, 255, 20, 0.14);
+  background: #0d0418;
+  border-top: 1px solid rgba(217, 107, 255, 0.16);
 }
 
 .quick-cmd-btn {
   padding: 3px 8px;
   border-radius: 4px;
-  border: 1px solid rgba(57, 255, 20, 0.3);
-  background: rgba(57, 255, 20, 0.08);
-  color: #a9ffa4;
+  border: 1px solid rgba(217, 107, 255, 0.34);
+  background: rgba(168, 85, 247, 0.12);
+  color: #f0abfc;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;
@@ -1971,14 +1961,14 @@ html[data-mode="recruiter"] .mission-card__body {
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  background: #030703;
-  border-top: 1px solid rgba(57, 255, 20, 0.25);
+  background: #06010b;
+  border-top: 1px solid rgba(217, 107, 255, 0.28);
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
 
 .terminal-prompt {
-  color: #39ff14;
+  color: #d96bff;
   white-space: nowrap;
 }
 
@@ -2020,7 +2010,7 @@ html[data-mode="recruiter"] .mission-card__body {
   margin: 0 0 16px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: rgba(57, 255, 20, 0.08);
+  background: rgba(168, 85, 247, 0.1);
   border: 1px solid var(--border-subtle);
   font-size: 0.84rem;
   color: var(--text-secondary);
@@ -2106,7 +2096,7 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .prog-check-item.is-done {
-  border-color: rgba(57, 255, 20, 0.4);
+  border-color: rgba(217, 107, 255, 0.42);
 }
 
 .prog-check-dot {
@@ -2223,11 +2213,11 @@ html[data-mode="recruiter"] .mission-card__body {
 }
 
 .cyber-toast {
-  background: rgba(4, 10, 4, 0.96);
+  background: rgba(11, 4, 20, 0.96);
   border: 1px solid var(--accent-green);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
   transform: translateY(14px);
   opacity: 0;
   transition: transform 0.28s ease, opacity 0.28s ease;
@@ -2256,7 +2246,7 @@ html[data-mode="recruiter"] .mission-card__body {
 
 .cyber-toast__body {
   font-size: 0.84rem;
-  color: #ecffea;
+  color: #f7ecff;
 }
 
 /* ==========================================================================

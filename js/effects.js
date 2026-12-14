@@ -186,7 +186,7 @@
       }
     }
 
-    spawnParticle(x, y, isCyan) {
+    spawnParticle(x, y, isInteractive) {
       if (this.particles.length >= this.maxParticles) {
         this.particles.shift();
       }
@@ -195,10 +195,10 @@
         y: y + (Math.random() - 0.5) * 6,
         vx: (Math.random() - 0.5) * 0.7,
         vy: (Math.random() - 0.5) * 0.7 - 0.25,
-        size: isCyan ? 2.4 + Math.random() * 2.4 : 1.6 + Math.random() * 2.2,
+        size: isInteractive ? 2.4 + Math.random() * 2.4 : 1.6 + Math.random() * 2.2,
         alpha: 0.75 + Math.random() * 0.25,
         decay: 0.025 + Math.random() * 0.02,
-        color: isCyan ? "0, 229, 255" : "0, 255, 157"
+        color: isInteractive ? "240, 171, 252" : "192, 132, 252"
       });
     }
 
@@ -210,7 +210,7 @@
         radius: 4,
         maxRadius: 34,
         alpha: 0.65,
-        color: "0, 229, 255"
+        color: "217, 107, 255"
       });
     }
 
@@ -430,15 +430,15 @@
 
       // Background circle
       const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
-      bgGrad.addColorStop(0, "rgba(0, 255, 157, 0.10)");
-      bgGrad.addColorStop(1, "rgba(4, 10, 16, 0.94)");
+      bgGrad.addColorStop(0, "rgba(168, 85, 247, 0.16)");
+      bgGrad.addColorStop(1, "rgba(7, 2, 14, 0.96)");
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fillStyle = bgGrad;
       ctx.fill();
 
       // Subtle concentric rings
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.16)";
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.2)";
       ctx.lineWidth = 1;
       [0.25, 0.5, 0.75, 1].forEach((ratio) => {
         ctx.beginPath();
@@ -447,7 +447,7 @@
       });
 
       // Polar crosshairs
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.12)";
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.14)";
       for (let i = 0; i < 4; i++) {
         const a = (i * Math.PI) / 4;
         ctx.beginPath();
@@ -465,8 +465,8 @@
         ctx.arc(cx, cy, r, this.sweepAngle - span, this.sweepAngle);
         ctx.closePath();
         const sweepGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        sweepGrad.addColorStop(0, "rgba(0, 255, 157, 0.28)");
-        sweepGrad.addColorStop(1, "rgba(0, 229, 255, 0.06)");
+        sweepGrad.addColorStop(0, "rgba(217, 107, 255, 0.34)");
+        sweepGrad.addColorStop(1, "rgba(147, 51, 234, 0.08)");
         ctx.fillStyle = sweepGrad;
         ctx.fill();
 
@@ -474,7 +474,7 @@
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + Math.cos(this.sweepAngle) * r, cy + Math.sin(this.sweepAngle) * r);
-        ctx.strokeStyle = "rgba(0, 255, 157, 0.85)";
+        ctx.strokeStyle = "rgba(232, 140, 255, 0.92)";
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.restore();
@@ -491,14 +491,14 @@
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + Math.cos(this.mouseAngle) * r, cy + Math.sin(this.mouseAngle) * r);
-        ctx.strokeStyle = "rgba(0, 229, 255, 0.65)";
+        ctx.strokeStyle = "rgba(240, 171, 252, 0.72)";
         ctx.lineWidth = 1.25;
         ctx.stroke();
         ctx.setLineDash([]);
 
         ctx.beginPath();
         ctx.arc(mx, my, 6, 0, Math.PI * 2);
-        ctx.strokeStyle = "#00e5ff";
+        ctx.strokeStyle = "#f0abfc";
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
@@ -507,7 +507,7 @@
       // Outer rim
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(0, 255, 157, 0.42)";
+      ctx.strokeStyle = "rgba(217, 107, 255, 0.52)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
