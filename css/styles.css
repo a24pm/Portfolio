@@ -1110,15 +1110,22 @@ html[data-mode="recruiter"] .skill-tabs {
 
 .skill-tree-stage {
   position: relative;
-  background: var(--bg-surface);
+  background: radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.16), rgba(11, 4, 20, 0.96) 66%, #05010a 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 20px;
-  min-height: 430px;
+  height: 520px;
+  min-height: 440px;
   overflow: hidden;
+  box-shadow: inset 0 0 60px rgba(168, 85, 247, 0.08), var(--shadow-card);
 }
 
-.skill-tree-svg {
+@media (max-width: 640px) {
+  .skill-tree-stage {
+    height: 430px;
+  }
+}
+
+.skill-globe-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1127,80 +1134,86 @@ html[data-mode="recruiter"] .skill-tabs {
   z-index: 1;
 }
 
-.skill-edge {
-  stroke: rgba(192, 132, 252, 0.2);
-  stroke-width: 1.5;
-  fill: none;
-  transition: stroke 0.2s ease, opacity 0.2s ease;
-}
-
-.skill-edge.is-connected {
-  stroke: var(--accent-green);
-  stroke-width: 2.4;
-  stroke-dasharray: 6 5;
-  animation: edgeFlow 1.2s linear infinite;
-}
-
-@keyframes edgeFlow {
-  to {
-    stroke-dashoffset: -22;
-  }
-}
-
 .skill-tree-nodes {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  pointer-events: none;
+}
+
+.skill-globe-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(7, 2, 14, 0.82);
+  border: 1px solid rgba(192, 132, 252, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .skill-node {
-  display: flex;
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 11px 12px;
-  border-radius: var(--radius-sm);
+  align-items: center;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  text-align: left;
+  background: rgba(14, 5, 26, 0.88);
+  backdrop-filter: blur(6px);
+  text-align: center;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
 }
 
 .skill-node:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-cyan);
+  border-color: #f0abfc;
 }
 
 .skill-node__cat {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
+  font-size: 0.56rem;
+  letter-spacing: 0.07em;
   color: var(--accent-cyan);
   text-transform: uppercase;
+  line-height: 1;
 }
 
 .skill-node__name {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .skill-node.is-selected {
-  border-color: var(--accent-green);
-  background: rgba(217, 107, 255, 0.16);
-  box-shadow: 0 0 18px rgba(217, 107, 255, 0.28);
+  border-color: #f0abfc;
+  background: rgba(168, 85, 247, 0.34);
+  box-shadow: 0 0 22px rgba(217, 107, 255, 0.55);
 }
 
 .skill-node.is-connected {
-  border-color: var(--accent-cyan);
-  background: rgba(168, 85, 247, 0.14);
+  border-color: var(--accent-green);
+  background: rgba(147, 51, 234, 0.24);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.32);
 }
 
 .skill-node.is-dimmed {
-  opacity: 0.36;
+  border-color: rgba(192, 132, 252, 0.14);
 }
 
 .skill-inspector {

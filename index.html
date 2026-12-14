@@ -303,26 +303,29 @@
             TECHNICAL SKILLS &amp; SKILL TREE
           </h2>
           <p class="section-subtitle">
-            Unified view of cybersecurity tools, networking protocols, Active Directory concepts, and operating systems. Click any node to inspect details and trace connected technologies.
+            Unified 3D orbital skill globe covering cybersecurity tools, networking protocols, Active Directory concepts, and operating systems. Move your cursor over any node to select it immediately and trace connected technologies.
           </p>
         </div>
 
         <!-- Category Navigation -->
         <div id="skill-category-tabs" class="skill-tabs" role="tablist" aria-label="Skill Tree Categories"></div>
 
-        <!-- Interactive Skill Tree + Node Inspector -->
+        <!-- Interactive 3D Skill Globe + Node Inspector -->
         <div class="skill-tree-layout">
           <div class="skill-tree-stage" id="skill-tree-stage">
-            <svg id="skill-tree-svg" class="skill-tree-svg" aria-hidden="true"></svg>
+            <canvas id="skill-globe-canvas" class="skill-globe-canvas" aria-hidden="true"></canvas>
             <div id="skill-tree-nodes" class="skill-tree-nodes"></div>
+            <div class="skill-globe-hint" aria-hidden="true">
+              HOVER NODE TO SELECT · MOVE CURSOR TO ORBIT · TAP ON MOBILE
+            </div>
           </div>
 
           <aside class="skill-inspector" id="skill-inspector" aria-live="polite">
             <div class="skill-inspector__kicker">NODE INSPECTOR</div>
-            <h3 id="inspector-title" class="skill-inspector__title">Select a Skill Node</h3>
-            <span id="inspector-group" class="skill-inspector__badge">INTERACTIVE GRAPH</span>
+            <h3 id="inspector-title" class="skill-inspector__title">Hover a Skill Node</h3>
+            <span id="inspector-group" class="skill-inspector__badge">3D SKILL GLOBE</span>
             <p id="inspector-desc" class="skill-inspector__desc">
-              Click any node in the skill tree to inspect its role in cybersecurity labs, highlight connected nodes, and explore related tools.
+              Hover over any node on the 3D globe (or tap on touch devices) to inspect its role in cybersecurity labs, highlight connected nodes, and explore related tools.
             </p>
             <div class="skill-inspector__related">
               <div class="skill-inspector__sub">CONNECTED TECHNOLOGIES</div>
