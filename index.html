@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="explorer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMAL P M // CYBER//OPS — Cybersecurity Analyst Portfolio</title>
+  <meta
+    name="description"
+    content="CYBER//OPS interactive cybersecurity portfolio of Amal P M — B.Tech Computer Science graduate, OCSP trainee, network reconnaissance and Active Directory enumeration practitioner."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Particle Trail Canvas (non-blocking pointer-events: none) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Selective Glitch Transition Layer (non-blocking) -->
+  <div id="glitch-overlay" class="glitch-overlay" aria-hidden="true">
+    <div class="glitch-overlay__scan"></div>
+    <div class="glitch-overlay__rgb"></div>
+  </div>
+
+  <!-- Animated Cyber Grid Background -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-bg__grid"></div>
+    <div class="cyber-bg__vignette"></div>
+  </div>
+
+  <!-- Cinematic Boot-Up Sequence -->
+  <div id="boot-screen" class="boot-screen" role="dialog" aria-modal="true" aria-label="CYBER//OPS Boot Sequence">
+    <div class="boot-screen__panel">
+      <div class="boot-screen__header">
+        <span class="boot-dot"></span>
+        <span>CYBER//OPS // KERNEL INITIALIZATION</span>
+      </div>
+      <pre id="boot-log" class="boot-screen__log" aria-live="polite"></pre>
+      <div class="boot-screen__progress">
+        <div id="boot-progress-bar" class="boot-screen__progress-fill"></div>
+      </div>
+      <div class="boot-screen__actions">
+        <span class="boot-screen__hint">Press <kbd>ESC</kbd> or <kbd>ENTER</kbd> to skip</span>
+        <button id="boot-skip-btn" type="button" class="btn btn--primary">SKIP BOOT SEQUENCE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Command HUD -->
+  <header class="hud-header" id="top">
+    <div class="hud-header__inner">
+      <button
+        id="brand-logo-btn"
+        type="button"
+        class="brand-logo"
+        title="CYBER//OPS — Click to return top"
+        aria-label="CYBER//OPS Home"
+      >
+        <span class="brand-logo__bracket">[</span>
+        <span class="brand-logo__text">CYBER<span class="brand-logo__slash">//</span>OPS</span>
+        <span class="brand-logo__bracket">]</span>
+        <span class="brand-logo__sub">AMAL P M</span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#profile" class="hud-nav__link" data-nav="profile">Profile</a>
+        <a href="#skills" class="hud-nav__link" data-nav="skills">Skills</a>
+        <a href="#training" class="hud-nav__link" data-nav="training">Training</a>
+        <a href="#missions" class="hud-nav__link" data-nav="missions">Missions</a>
+        <a href="#education" class="hud-nav__link" data-nav="education">Education</a>
+        <a href="#contact" class="hud-nav__link" data-nav="contact">Contact</a>
+      </nav>
+
+      <!-- Controls Cluster -->
+      <div class="hud-controls">
+        <!-- 4-Mode Switcher -->
+        <div class="mode-switcher" role="group" aria-label="Interface Mode Switcher">
+          <button type="button" class="mode-btn is-active" data-mode-btn="explorer" title="Full interactive cyber experience">
+            EXPLORER
+          </button>
+          <button type="button" class="mode-btn" data-mode-btn="mission" title="Focus on Mission Archive & Practical Labs">
+            MISSION
+          </button>
+          <button type="button" class="mode-btn" data-mode-btn="terminal" title="Open interactive terminal (Ctrl+K)">
+            TERMINAL
+          </button>
+          <button type="button" class="mode-btn mode-btn--recruiter" data-mode-btn="recruiter" title="Clean professional view for recruiters">
+            RECRUITER
+          </button>
+        </div>
+
+        <!-- Sound System Controls (OFF by default) -->
+        <div class="sound-control" aria-label="Audio Settings">
+          <button
+            id="sound-toggle-btn"
+            type="button"
+            class="hud-pill-btn"
+            aria-pressed="false"
+            title="Toggle subtle interface sound effects (OFF by default)"
+          >
+            <span class="sound-icon" aria-hidden="true">🔇</span>
+            <span id="sound-state-label">SFX: OFF</span>
+          </button>
+          <label class="volume-wrap" title="Interface Volume">
+            <span class="sr-only">Sound Volume</span>
+            <input
+              id="sound-volume-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.35"
+              aria-label="Sound Volume"
+            />
+          </label>
+        </div>
+
+        <!-- XP & Progression Trigger -->
+        <button
+          id="progression-open-btn"
+          type="button"
+          class="hud-pill-btn hud-pill-btn--xp"
+          title="View Website Exploration Progress & Achievements"
+        >
+          <span class="xp-badge-dot" aria-hidden="true"></span>
+          <span data-xp-value>0 XP</span>
+          <span class="xp-sep">|</span>
+          <span data-progress-pct>0%</span>
+        </button>
+
+        <!-- Hidden Terminal Trigger -->
+        <button
+          id="terminal-open-btn"
+          type="button"
+          class="hud-pill-btn hud-pill-btn--term"
+          title="Open Hidden Terminal (Ctrl+K)"
+        >
+          <span>&gt;_</span>
+          <span class="hide-sm">Ctrl+K</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle Navigation Menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer__modes" role="group" aria-label="Mobile Interface Mode">
+        <button type="button" class="mode-btn is-active" data-mode-btn="explorer">EXPLORER</button>
+        <button type="button" class="mode-btn" data-mode-btn="mission">MISSION</button>
+        <button type="button" class="mode-btn" data-mode-btn="terminal">TERMINAL</button>
+        <button type="button" class="mode-btn mode-btn--recruiter" data-mode-btn="recruiter">RECRUITER</button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="#profile" class="mobile-nav-link" data-nav="profile">01 // Player Profile</a>
+        <a href="#skills" class="mobile-nav-link" data-nav="skills">02 // Technical Skills</a>
+        <a href="#training" class="mobile-nav-link" data-nav="training">03 // Training & Internships</a>
+        <a href="#missions" class="mobile-nav-link" data-nav="missions">04 // Mission Archive & Labs</a>
+        <a href="#education" class="mobile-nav-link" data-nav="education">05 // Education & Certs</a>
+        <a href="#contact" class="mobile-nav-link" data-nav="contact">06 // Contact & Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Recruiter Mode Quick Summary Banner (Visible only in Recruiter Mode) -->
+  <div id="recruiter-banner" class="recruiter-banner" hidden>
+    <div class="container recruiter-banner__inner">
+      <div>
+        <strong>RECRUITER MODE ACTIVE</strong> — Distracting visual effects disabled. Direct access to qualifications, resume, and contact details.
+      </div>
+      <div class="recruiter-banner__actions">
+        <a href="public/AMAL_PM_Resume.pdf" download="AMAL_PM_Resume.pdf" class="btn btn--primary btn--sm js-resume-download">
+          Download Resume PDF
+        </a>
+        <button type="button" class="btn btn--ghost btn--sm" data-mode-btn="explorer">
+          Switch to Explorer Mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- ================================================================
+         SECTION 01: HERO / PLAYER PROFILE & CYBER RADAR
+         ================================================================ -->
+    <section id="profile" class="section section--hero" data-section="profile">
+      <div class="container hero-grid">
+        <!-- Left: Operator Dossier -->
+        <div class="hero-dossier">
+          <div class="dossier-top-row">
+            <span class="section-tag">SECTOR 01 // OPERATOR DOSSIER</span>
+            <!-- Easter Egg #3: Hover / Hold Scanner Badge -->
+            <button
+              id="clearance-badge"
+              type="button"
+              class="clearance-badge"
+              title="Hover or hold to run operator scan"
+            >
+              <span class="clearance-badge__pulse"></span>
+              <span id="clearance-badge-text">STATUS: ENTRY-LEVEL ANALYST CANDIDATE</span>
+            </button>
+          </div>
+
+          <h1 class="hero-name" data-glitch-text="AMAL P M">AMAL P M</h1>
+          <p class="hero-role">
+            <span class="hero-role__title">Cybersecurity Analyst</span>
+            <span class="hero-role__sep">//</span>
+            <span class="hero-role__loc">Ernakulam, Kerala, India</span>
+          </p>
+
+          <p class="hero-summary" id="profile-summary"></p>
+
+          <!-- Immediate Contact & Resume Bar (Accessible in both Explorer & Recruiter modes) -->
+          <div class="hero-actions">
+            <a
+              href="public/AMAL_PM_Resume.pdf"
+              download="AMAL_PM_Resume.pdf"
+              class="btn btn--primary js-resume-download"
+            >
+              <span aria-hidden="true">⬇</span> Download Resume (PDF)
+            </a>
+            <a href="#missions" class="btn btn--secondary" data-nav="missions">
+              Explore Mission Archive
+            </a>
+            <button type="button" class="btn btn--ghost explorer-only" id="hero-terminal-btn">
+              &gt;_ Launch Terminal
+            </button>
+          </div>
+
+          <!-- Quick Contact Strip -->
+          <div class="quick-contact-strip" aria-label="Direct Contact Details">
+            <a href="mailto:amalmadhu6049@gmail.com" class="quick-chip">
+              <span class="quick-chip__k">EMAIL</span>
+              <span class="quick-chip__v">amalmadhu6049@gmail.com</span>
+            </a>
+            <a href="tel:+919037412449" class="quick-chip">
+              <span class="quick-chip__k">PHONE</span>
+              <span class="quick-chip__v">+91 9037412449</span>
+            </a>
+            <a href="https://linkedin.com/in/amalpm" target="_blank" rel="noopener noreferrer" class="quick-chip">
+              <span class="quick-chip__k">LINKEDIN</span>
+              <span class="quick-chip__v">in/amalpm ↗</span>
+            </a>
+            <a href="https://github.com/a24pm" target="_blank" rel="noopener noreferrer" class="quick-chip">
+              <span class="quick-chip__k">GITHUB</span>
+              <span class="quick-chip__v">github.com/a24pm ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Feature 01 — CYBER RADAR -->
+        <div class="radar-panel explorer-only" aria-label="Interactive Cyber Radar Navigation">
+          <div class="radar-panel__header">
+            <span class="radar-panel__title">CYBER RADAR // RECON MATRIX</span>
+            <span id="radar-coords" class="radar-panel__coords">AZM 000° // RNG 0.00</span>
+          </div>
+
+          <div class="radar-stage" id="radar-stage">
+            <canvas id="radar-canvas" width="380" height="380" aria-hidden="true"></canvas>
+            <div id="radar-markers" class="radar-markers"></div>
+            <div id="radar-tooltip" class="radar-tooltip" hidden>
+              <div class="radar-tooltip__sector" id="radar-tip-sector"></div>
+              <div class="radar-tooltip__title" id="radar-tip-title"></div>
+              <div class="radar-tooltip__desc" id="radar-tip-desc"></div>
+              <div class="radar-tooltip__cta">Click blip to navigate →</div>
+            </div>
+          </div>
+
+          <div class="radar-panel__footer">
+            <span>Move cursor to scan · Click blips to jump to sector</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 02: TECHNICAL SKILLS & INTERACTIVE SKILL TREE
+         ================================================================ -->
+    <section id="skills" class="section" data-section="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SECTOR 02 // CAPABILITY MATRIX</span>
+          <h2 class="section-title" data-glitch-text="TECHNICAL SKILLS & SKILL TREE">
+            TECHNICAL SKILLS &amp; SKILL TREE
+          </h2>
+          <p class="section-subtitle">
+            Unified view of cybersecurity tools, networking protocols, Active Directory concepts, and operating systems. Click any node to inspect details and trace connected technologies.
+          </p>
+        </div>
+
+        <!-- Category Navigation -->
+        <div id="skill-category-tabs" class="skill-tabs" role="tablist" aria-label="Skill Tree Categories"></div>
+
+        <!-- Interactive Skill Tree + Node Inspector -->
+        <div class="skill-tree-layout">
+          <div class="skill-tree-stage" id="skill-tree-stage">
+            <svg id="skill-tree-svg" class="skill-tree-svg" aria-hidden="true"></svg>
+            <div id="skill-tree-nodes" class="skill-tree-nodes"></div>
+          </div>
+
+          <aside class="skill-inspector" id="skill-inspector" aria-live="polite">
+            <div class="skill-inspector__kicker">NODE INSPECTOR</div>
+            <h3 id="inspector-title" class="skill-inspector__title">Select a Skill Node</h3>
+            <span id="inspector-group" class="skill-inspector__badge">INTERACTIVE GRAPH</span>
+            <p id="inspector-desc" class="skill-inspector__desc">
+              Click any node in the skill tree to inspect its role in cybersecurity labs, highlight connected nodes, and explore related tools.
+            </p>
+            <div class="skill-inspector__related">
+              <div class="skill-inspector__sub">CONNECTED TECHNOLOGIES</div>
+              <div id="inspector-related-list" class="related-chips"></div>
+            </div>
+            <p class="skill-inspector__note">
+              Factual scope only — no invented proficiency scores or skill percentages.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Clean Grouped Skill Matrix (Always visible in Recruiter Mode & accessible reference) -->
+        <div id="recruiter-skills-grid" class="recruiter-skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 03: TRAINING & INTERNSHIP EXPERIENCE
+         ================================================================ -->
+    <section id="training" class="section" data-section="training">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SECTOR 03 // FIELD TRAINING &amp; INTERNSHIPS</span>
+          <h2 class="section-title" data-glitch-text="TRAINING & INTERNSHIP EXPERIENCE">
+            TRAINING &amp; INTERNSHIP EXPERIENCE
+          </h2>
+          <p class="section-subtitle">
+            Structured offensive cybersecurity training and foundational internship exposure in authorized lab environments.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <div class="exp-column">
+            <h3 class="exp-column__title">Offensive Cybersecurity Training</h3>
+            <div id="training-list" class="timeline-list"></div>
+          </div>
+          <div class="exp-column">
+            <h3 class="exp-column__title">Internships</h3>
+            <div id="internships-list" class="timeline-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04: MISSION ARCHIVE & PRACTICAL LABS
+         ================================================================ -->
+    <section id="missions" class="section" data-section="missions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SECTOR 04 // PRACTICAL LABS &amp; MISSION ARCHIVE</span>
+          <h2 class="section-title" data-glitch-text="MISSION ARCHIVE">MISSION ARCHIVE</h2>
+          <p class="section-subtitle">
+            Hands-on practical lab engagements presented as expandable mission dossiers. Expand each mission to inspect objectives, environment, tools, methodology, and learning outcomes.
+          </p>
+        </div>
+
+        <div id="missions-grid" class="missions-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 05: EDUCATION & CERTIFICATIONS
+         ================================================================ -->
+    <section id="education" class="section" data-section="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SECTOR 05 // ACADEMIC &amp; LEARNING RECORD</span>
+          <h2 class="section-title" data-glitch-text="EDUCATION & CERTIFICATIONS">
+            EDUCATION &amp; CERTIFICATIONS
+          </h2>
+        </div>
+
+        <div class="edu-cert-grid">
+          <div id="education-card" class="panel-card"></div>
+          <div class="panel-card">
+            <h3 class="panel-card__heading">Certifications &amp; Additional Learning</h3>
+            <div id="certifications-list" class="cert-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 06: RESUME & CONTACT CHANNELS
+         ================================================================ -->
+    <section id="contact" class="section section--contact" data-section="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SECTOR 06 // SECURE COMMUNICATIONS &amp; RESUME</span>
+          <h2 class="section-title" data-glitch-text="CONTACT & RESUME">CONTACT &amp; RESUME</h2>
+          <p class="section-subtitle">
+            Direct contact channels for Cybersecurity Analyst opportunities in Ernakulam, Kerala, or remote/relocation roles.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Resume & Direct Channels -->
+          <div class="panel-card resume-contact-card">
+            <div class="resume-box">
+              <div>
+                <span class="resume-box__tag">OFFICIAL DOCUMENT</span>
+                <h3 class="resume-box__title">Curriculum Vitae — AMAL P M</h3>
+                <p class="resume-box__desc">
+                  Download the complete resume PDF directly.
+                </p>
+              </div>
+              <a
+                href="public/AMAL_PM_Resume.pdf"
+                download="AMAL_PM_Resume.pdf"
+                class="btn btn--primary js-resume-download"
+              >
+                ⬇ Download Resume PDF
+              </a>
+            </div>
+            <div id="resume-status-notice" class="resume-notice" hidden></div>
+
+            <div class="contact-cards-grid">
+              <div class="contact-item-card">
+                <span class="contact-item-card__label">EMAIL</span>
+                <a href="mailto:amalmadhu6049@gmail.com" class="contact-item-card__value">
+                  amalmadhu6049@gmail.com
+                </a>
+                <div class="contact-item-card__actions">
+                  <a href="mailto:amalmadhu6049@gmail.com" class="btn btn--secondary btn--sm">Email Now</a>
+                  <button type="button" class="btn btn--ghost btn--sm js-copy-btn" data-copy="amalmadhu6049@gmail.com">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-item-card">
+                <span class="contact-item-card__label">PHONE</span>
+                <a href="tel:+919037412449" class="contact-item-card__value">
+                  +91 9037412449
+                </a>
+                <div class="contact-item-card__actions">
+                  <a href="tel:+919037412449" class="btn btn--secondary btn--sm">Call Now</a>
+                  <button type="button" class="btn btn--ghost btn--sm js-copy-btn" data-copy="+91 9037412449">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-item-card">
+                <span class="contact-item-card__label">LINKEDIN</span>
+                <a href="https://linkedin.com/in/amalpm" target="_blank" rel="noopener noreferrer" class="contact-item-card__value">
+                  linkedin.com/in/amalpm
+                </a>
+                <div class="contact-item-card__actions">
+                  <a href="https://linkedin.com/in/amalpm" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    Open LinkedIn ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-item-card">
+                <span class="contact-item-card__label">GITHUB</span>
+                <a href="https://github.com/a24pm" target="_blank" rel="noopener noreferrer" class="contact-item-card__value">
+                  github.com/a24pm
+                </a>
+                <div class="contact-item-card__actions">
+                  <a href="https://github.com/a24pm" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                    Open GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Honest Direct Email Client Composer (No fake backend submission) -->
+          <div class="panel-card">
+            <h3 class="panel-card__heading">Direct Email Dispatch</h3>
+            <p class="composer-note">
+              This portfolio is a static client-side site with no backend server. Submitting below opens your default email client pre-addressed to <strong>amalmadhu6049@gmail.com</strong>.
+            </p>
+            <form id="mailto-composer-form" class="composer-form">
+              <div class="form-field">
+                <label for="msg-name">Your Name</label>
+                <input id="msg-name" name="name" type="text" required placeholder="Recruiter / Hiring Manager" />
+              </div>
+              <div class="form-field">
+                <label for="msg-subject">Subject</label>
+                <input id="msg-subject" name="subject" type="text" required placeholder="Cybersecurity Analyst Opportunity" />
+              </div>
+              <div class="form-field">
+                <label for="msg-body">Message</label>
+                <textarea id="msg-body" name="body" rows="4" required placeholder="Write your message..."></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary">
+                Open in Email Client →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>AMAL P M</strong> // Cybersecurity Analyst · Ernakulam, Kerala, India
+      </div>
+      <div class="site-footer__meta">
+        <span>CYBER//OPS Interactive Portfolio</span>
+        <button type="button" class="footer-link-btn" id="footer-replay-boot">Replay Boot</button>
+        <button type="button" class="footer-link-btn" id="footer-terminal-btn">Terminal (Ctrl+K)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       HIDDEN INTERACTIVE TERMINAL MODAL (Feature 06)
+       ================================================================ -->
+  <div id="terminal-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="terminal-modal-title">
+    <div class="terminal-window">
+      <div class="terminal-window__bar">
+        <div class="terminal-window__dots" aria-hidden="true">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--amber"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <h2 id="terminal-modal-title" class="terminal-window__title">
+          CYBER//OPS TERMINAL — guest@amal-portfolio:~
+        </h2>
+        <button id="terminal-close-btn" type="button" class="terminal-close-btn" aria-label="Close Terminal">
+          ESC / EXIT ✕
+        </button>
+      </div>
+
+      <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+      <div class="terminal-quick-cmds" aria-label="Quick Commands">
+        <button type="button" class="quick-cmd-btn" data-cmd="help">help</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="whoami">whoami</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="about">about</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="skills">skills</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="experience">experience</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="missions">missions</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="education">education</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="contact">contact</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="github">github</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="linkedin">linkedin</button>
+        <button type="button" class="quick-cmd-btn" data-cmd="clear">clear</button>
+      </div>
+
+      <form id="terminal-form" class="terminal-input-row">
+        <label for="terminal-input" class="terminal-prompt">guest@cyberops:~$ </label>
+        <input
+          id="terminal-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a command (try 'help' or 'sudo')..."
+        />
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       XP & PROGRESSION DRAWER MODAL (Feature 10)
+       ================================================================ -->
+  <div id="progression-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="prog-modal-title">
+    <div class="prog-drawer">
+      <div class="prog-drawer__head">
+        <div>
+          <span class="section-tag">EXPLORATION TELEMETRY</span>
+          <h2 id="prog-modal-title">XP &amp; ACHIEVEMENT LOG</h2>
+        </div>
+        <button id="progression-close-btn" type="button" class="terminal-close-btn" aria-label="Close Progression Panel">
+          CLOSE ✕
+        </button>
+      </div>
+
+      <p class="prog-disclaimer">
+        Note: XP and badges track interactive website exploration only — they are entertainment features and never represent real-world cybersecurity qualifications.
+      </p>
+
+      <div class="prog-summary-bar">
+        <div class="prog-stat">
+          <span class="prog-stat__label">EXPLORATION XP</span>
+          <strong class="prog-stat__val" data-xp-value>0 XP</strong>
+        </div>
+        <div class="prog-stat">
+          <span class="prog-stat__label">PROGRESS</span>
+          <strong class="prog-stat__val" data-progress-pct>0%</strong>
+        </div>
+        <div class="prog-stat">
+          <span class="prog-stat__label">ACHIEVEMENTS</span>
+          <strong class="prog-stat__val" data-achievement-count>0/7</strong>
+        </div>
+      </div>
+
+      <div class="prog-bar-track" aria-hidden="true">
+        <div class="prog-bar-fill" data-progress-bar style="width: 0%"></div>
+      </div>
+
+      <div class="prog-columns">
+        <div>
+          <h3 class="prog-subhead">Completed Sectors</h3>
+          <ul id="progression-sections-list" class="prog-check-list"></ul>
+
+          <h3 class="prog-subhead">Mission Archive Status</h3>
+          <ul id="progression-missions-list" class="prog-check-list"></ul>
+        </div>
+
+        <div>
+          <h3 class="prog-subhead">Achievements</h3>
+          <div id="progression-achievements-list" class="ach-grid"></div>
+        </div>
+      </div>
+
+      <div class="prog-history-block">
+        <div class="prog-history-head">
+          <h3 class="prog-subhead">Achievement History</h3>
+          <button id="reset-progress-btn" type="button" class="btn btn--danger btn--sm">
+            Reset Progress
+          </button>
+        </div>
+        <ul id="progression-history-list" class="prog-history-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modular Application Scripts (defer preserves order & works on both file:// and http://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/progression.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/skillTree.js"></script>
+  <script defer src="js/terminal.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
