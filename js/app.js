@@ -306,7 +306,7 @@
       }
     }
 
-    // 9. Copy Buttons & Direct Email Client Form
+    // 9. Copy Buttons
     document.querySelectorAll(".js-copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.dataset.copy;
@@ -321,20 +321,6 @@
         }
       });
     });
-
-    const mailtoForm = document.getElementById("mailto-composer-form");
-    if (mailtoForm) {
-      mailtoForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("msg-name").value.trim();
-        const subject = document.getElementById("msg-subject").value.trim();
-        const body = document.getElementById("msg-body").value.trim();
-        const mailtoUrl =
-          `mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}` +
-          `&body=${encodeURIComponent(`From: ${name}\n\n${body}`)}`;
-        window.location.href = mailtoUrl;
-      });
-    }
 
     // 10. Mobile Drawer Controls
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");

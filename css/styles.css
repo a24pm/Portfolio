@@ -1343,6 +1343,175 @@ html[data-mode="recruiter"] .recruiter-skills-grid {
   font-weight: 500;
 }
 
+/* Tool & OS Skill Proficiency Bars */
+.proficiency-panel {
+  margin-top: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.proficiency-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.proficiency-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.proficiency-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proficiency-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px 36px;
+}
+
+@media (min-width: 760px) {
+  .proficiency-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.proficiency-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.proficiency-item:hover {
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.proficiency-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.proficiency-item__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.proficiency-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+  flex-shrink: 0;
+}
+
+.proficiency-level {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.proficiency-level--intermediate {
+  color: #f0abfc;
+  background: rgba(217, 107, 255, 0.16);
+  border-color: rgba(217, 107, 255, 0.45);
+}
+
+.proficiency-level--beginner {
+  color: var(--text-secondary);
+  background: rgba(168, 85, 247, 0.1);
+}
+
+html[data-mode="recruiter"] .proficiency-level--intermediate {
+  color: #0f766e;
+  background: #ccfbf1;
+  border-color: #14b8a6;
+}
+
+html[data-mode="recruiter"] .proficiency-level--beginner {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.proficiency-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(192, 132, 252, 0.16);
+}
+
+html[data-mode="recruiter"] .proficiency-track {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.proficiency-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -55deg,
+    #a855f7 0px,
+    #a855f7 8px,
+    #e879f9 8px,
+    #e879f9 14px
+  );
+  box-shadow: 0 0 12px rgba(217, 107, 255, 0.45);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-mode="recruiter"] .proficiency-fill {
+  background: repeating-linear-gradient(
+    -55deg,
+    #0f766e 0px,
+    #0f766e 8px,
+    #14b8a6 8px,
+    #14b8a6 14px
+  );
+  box-shadow: none;
+}
+
+.proficiency-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--accent-green);
+  box-shadow: 0 0 12px rgba(240, 171, 252, 0.95);
+}
+
+html[data-mode="recruiter"] .proficiency-thumb {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
+
 /* ==========================================================================
    Training & Internship Timeline
    ========================================================================== */
@@ -1694,12 +1863,6 @@ html[data-mode="recruiter"] .mission-card__body {
   gap: 22px;
 }
 
-@media (min-width: 920px) {
-  .contact-layout {
-    grid-template-columns: 1.25fr 0.75fr;
-  }
-}
-
 .resume-box {
   display: flex;
   align-items: center;
@@ -1773,37 +1936,6 @@ html[data-mode="recruiter"] .mission-card__body {
   gap: 8px;
   flex-wrap: wrap;
   margin-top: auto;
-}
-
-.composer-note {
-  margin: 0 0 14px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.composer-form {
-  display: grid;
-  gap: 12px;
-}
-
-.form-field {
-  display: grid;
-  gap: 5px;
-}
-
-.form-field label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.form-field input,
-.form-field textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
 }
 
 /* ==========================================================================

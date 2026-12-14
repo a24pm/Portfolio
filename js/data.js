@@ -22,6 +22,19 @@ window.CYBEROPS_DATA = {
     availability: "Seeking Entry-Level Cybersecurity Analyst Role"
   },
 
+  skillProficiencies: [
+    { id: "nmap", name: "Nmap", level: "Intermediate", fillPct: 68 },
+    { id: "wireshark", name: "Wireshark", level: "Beginner", fillPct: 36 },
+    { id: "burp", name: "Burp Suite", level: "Beginner", fillPct: 36 },
+    { id: "metasploit", name: "Metasploit", level: "Intermediate", fillPct: 68 },
+    { id: "hydra", name: "Hydra", level: "Beginner", fillPct: 36 },
+    { id: "john", name: "John the Ripper", level: "Beginner", fillPct: 36 },
+    { id: "impacket", name: "Impacket", level: "Intermediate", fillPct: 68 },
+    { id: "urlscan", name: "URLScan", level: "Beginner", fillPct: 36 },
+    { id: "linux", name: "Linux", level: "Intermediate", fillPct: 68 },
+    { id: "windows", name: "Windows", level: "Beginner", fillPct: 36 }
+  ],
+
   radarTargets: [
     {
       id: "profile",

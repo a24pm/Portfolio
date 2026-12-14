@@ -18,6 +18,8 @@
       this.canvasEl = document.getElementById("skill-globe-canvas");
       this.ctx = this.canvasEl ? this.canvasEl.getContext("2d") : null;
       this.nodesEl = document.getElementById("skill-tree-nodes");
+      this.profGridEl = document.getElementById("skill-proficiency-grid");
+      this.profFilterBtns = document.querySelectorAll("[data-prof-filter]");
       this.recruiterGridEl = document.getElementById("recruiter-skills-grid");
 
       this.inspectorTitle = document.getElementById("inspector-title");
@@ -26,8 +28,10 @@
       this.inspectorRelated = document.getElementById("inspector-related-list");
 
       this.skills = window.CYBEROPS_DATA.skills;
+      this.proficiencies = window.CYBEROPS_DATA.skillProficiencies || [];
       this.categories = window.CYBEROPS_DATA.skillCategories;
       this.activeCategory = "all";
+      this.activeProfFilter = "all";
       this.selectedId = "ad-enum";
 
       this.nodeItems = [];
@@ -53,6 +57,8 @@
     init() {
       this.renderTabs();
       this.renderNodes();
+      this.renderProficiencies();
+      this.bindProficiencyFilters();
       this.renderRecruiterMatrix();
       this.selectNode(this.selectedId, false);
       this.setupCanvas();
@@ -270,7 +276,10 @@
     updateInspector(skill) {
       if (!this.inspectorTitle) return;
       this.inspectorTitle.textContent = skill.name;
-      this.inspectorGroup.textContent = skill.groupLabel.toUpperCase();
+      const prof = this.proficiencies.find((p) => p.id === skill.id);
+      this.inspectorGroup.textContent = prof
+        ? `${skill.groupLabel.toUpperCase()} · ${prof.level.toUpperCase()}`
+        : skill.groupLabel.toUpperCase();
       this.inspectorDesc.textContent = skill.description;
 
       this.inspectorRelated.innerHTML = "";
@@ -567,6 +576,68 @@
         }
       }
       ctx.stroke();
+    }
+
+    bindProficiencyFilters() {
+      if (!this.profFilterBtns) return;
+      this.profFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.activeProfFilter = btn.dataset.profFilter || "all";
+          if (window.CYBEROPS_SOUND) window.CYBEROPS_SOUND.play("click");
+          this.profFilterBtns.forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.profFilter === this.activeProfFilter)
+          );
+          this.renderProficiencies();
+        });
+      });
+    }
+
+    renderProficiencies() {
+      if (!this.profGridEl) return;
+      const items =
+        this.activeProfFilter === "all"
+          ? this.proficiencies
+          : this.proficiencies.filter((p) => p.level === this.activeProfFilter);
+
+      this.profGridEl.innerHTML = items
+        .map(
+          (item) => `
+          <div class="proficiency-item" data-prof-skill="${item.id}" role="button" tabindex="0" aria-label="${item.name}: ${item.level}">
+            <div class="proficiency-item__top">
+              <span class="proficiency-item__name">
+                <span class="proficiency-dot" aria-hidden="true"></span>
+                <span>${item.name}</span>
+              </span>
+              <span class="proficiency-level proficiency-level--${item.level.toLowerCase()}">
+                ${item.level}
+              </span>
+            </div>
+            <div class="proficiency-track" aria-hidden="true">
+              <div class="proficiency-fill" style="width: ${item.fillPct}%">
+                <span class="proficiency-thumb"></span>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      this.profGridEl.querySelectorAll("[data-prof-skill]").forEach((row) => {
+        const activate = () => {
+          const id = row.dataset.profSkill;
+          this.selectNode(id, true);
+          this.focusNodeToFront(id);
+        };
+        row.addEventListener("click", () => {
+          if (window.CYBEROPS_SOUND) window.CYBEROPS_SOUND.play("click");
+          activate();
+        });
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
     }
 
     renderRecruiterMatrix() {
