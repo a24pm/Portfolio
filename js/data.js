@@ -531,14 +531,6 @@ window.CYBEROPS_DATA = {
       details: "Foundational networking concepts covering protocols, addressing, and network communication."
     },
     {
-      id: "ccna-prep",
-      title: "CCNA 200-301",
-      issuer: "Cisco (Preparation Track)",
-      status: "Currently Preparing",
-      statusTone: "in-progress",
-      details: "Currently preparing for CCNA 200-301 certification; not yet completed."
-    },
-    {
       id: "thm-labs",
       title: "TryHackMe — Hands-on Cybersecurity Labs",
       issuer: "TryHackMe",
